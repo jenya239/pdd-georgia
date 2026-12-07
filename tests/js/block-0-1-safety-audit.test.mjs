@@ -103,3 +103,16 @@ test("ep04 railway scenarios teach transferable decisions, not memorized ticket 
   ]) assert.match(prose, pattern, "railway transfer condition missing");
   assert.ok(html.includes('norm/st39-p3.html'), "railway stop hierarchy must retain legal source");
 });
+
+
+test("ep05 passenger exception and real ticket 811 distractor", () => {
+  const prose = text(beforeTickets("ep05"));
+  assert.match(prose, /только вне населённых пунктов/);
+  assert.doesNotMatch(prose, /можно при любых условиях/);
+  assert.match(prose, /Свободная проезжая часть сама по себе не разрешает/);
+  assert.match(prose, /Другой выход недоступен, но открывать дверь всё равно рано/);
+  assert.ok(beforeTickets("ep05").includes("norm/st5-p87.html"));
+  assert.ok(beforeTickets("ep05").includes("norm/st24-p6.html"));
+  const b = JSON.parse(read("content/breakdowns/811.json"));
+  assert.deepEqual(Object.keys(b.why_not).sort(), ["0", "2"]);
+});
