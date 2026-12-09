@@ -2,7 +2,7 @@
   "schema_version": 1,
   "standard": "docs/visual-course-editorial-standard.md",
   "source_of_truth": "content/ontology/",
-  "notes": "Eight main reader lessons are illustrated literary explanations. This manifest counts curated official cases, not all tickets solved in the separate training bank; semantic coverage is assessed in tests/js/block-0-1-safety-audit.test.mjs and docs/block-0-1-completeness-safety-audit.md. The ontology still records intentional later-scope gaps and 13 blocked tickets. A number citation alone does not prove an explanation.",
+  "notes": "Eight main reader lessons are illustrated literary explanations. This manifest counts curated official cases, not all tickets solved in the separate training bank; semantic coverage is assessed in tests/js/block-0-1-safety-audit.test.mjs and docs/block-0-1-completeness-safety-audit.md. The ontology still records intentional later-scope gaps and 12 blocked tickets. A number citation alone does not prove an explanation.",
   "episodes": [
     {
       "id": "ep01",
@@ -72,6 +72,7 @@
       "integratedTickets": [
         20,
         422,
+        794,
         515,
         288,
         418

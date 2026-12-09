@@ -79,6 +79,7 @@
    "railway-no-overtaking",
    "railway-no-parking",
    "settlement",
+   "settlement-sign-look",
    "settlement-speed"
   ],
   "relies_on": [

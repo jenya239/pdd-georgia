@@ -38,11 +38,11 @@ test("all eight lessons include their curated cases while honest gaps stay expli
   const o=JSON.parse(read("content/ontology/lessons.json"));
   const report=JSON.parse(read("content/ontology/generated/report.json"));
   assert.equal(o.length,8);
-  assert.equal(o.reduce((n,e)=>n+e.introduces.length,0),73);
+  assert.equal(o.reduce((n,e)=>n+e.introduces.length,0),74);
   assert.equal(report.stats.annotated_tickets,84);
-  assert.equal(report.assignment.blocked,13);
-  assert.equal(report.gaps.untaught_concepts.length,8);
-  assert.equal(d.episodes.reduce((n,e)=>n+e.integratedTickets.length,0),25);
+  assert.equal(report.assignment.blocked,12);
+  assert.equal(report.gaps.untaught_concepts.length,7);
+  assert.equal(d.episodes.reduce((n,e)=>n+e.integratedTickets.length,0),26);
   for(const entry of d.episodes) {
     const html=beforeTickets(entry.id);
     for(const ticket of entry.integratedTickets) {
@@ -51,7 +51,7 @@ test("all eight lessons include their curated cases while honest gaps stay expli
     }
   }
   const narrative=read("docs/block-0-1-completeness-safety-audit.md");
-  for(const phrase of ["13 заблокированных","8 ещё не преподаваемых","№794","№1262","25 репрезентативных"])
+  for(const phrase of ["12 заблокированных","7 ещё не преподаваемых","№794","№1262","26 репрезентативных"])
     assert.ok(narrative.includes(phrase),`must not conceal unresolved gap ${phrase}`);
 });
 
@@ -75,7 +75,7 @@ test("safety guidance is integrated without inventing fine amounts", () => {
     ["ep03",["нет зебры","закрыть обзор"]],
     ["ep04",["пешеход","обгон","рельс","перед"]],
     ["ep05",["нужно учитывать приближающихся","не создавать угрозу"]],
-    ["ep06",["неработающий светофор","нерегулируемых"]],
+    ["ep06",["неработающий светофор","нерегулируем"]],
     ["ep07",["не даёт ему права","пяти минут"]],
     ["ep08",["неожиданно изменить скорость","приоритет"]],
   ]) {
@@ -115,4 +115,19 @@ test("ep05 passenger exception and real ticket 811 distractor", () => {
   assert.ok(beforeTickets("ep05").includes("norm/st24-p6.html"));
   const b = JSON.parse(read("content/breakdowns/811.json"));
   assert.deepEqual(Object.keys(b.why_not).sort(), ["0", "2"]);
+});
+
+test("the published image cases join the actual deciding rule to the picture", () => {
+  const site = JSON.parse(read("site/data/tickets.json")).tickets;
+  for (const [ticket, answer, pattern] of [
+    [47, 1, /едет прямо.*грузовик приближается справа/i],
+    [314, 1, /уже за переходом.*в правой полосе/i],
+    [794, 2, /синем знаке III белая надпись/i],
+  ]) {
+    const entry = site.find(item => item.id === ticket);
+    assert.equal(entry.c, answer);
+    assert.ok(existsSync("site/" + entry.img), String(ticket));
+    assert.match(JSON.stringify(entry.br), pattern);
+  }
+  assert.match(beforeTickets("ep04"), /img\/eac6b507c3bb612b42221c183267cc9a\.jpg/);
 });
