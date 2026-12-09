@@ -38,10 +38,10 @@ test("all eight lessons include their curated cases while honest gaps stay expli
   const o=JSON.parse(read("content/ontology/lessons.json"));
   const report=JSON.parse(read("content/ontology/generated/report.json"));
   assert.equal(o.length,8);
-  assert.equal(o.reduce((n,e)=>n+e.introduces.length,0),74);
+  assert.equal(o.reduce((n,e)=>n+e.introduces.length,0),76);
   assert.equal(report.stats.annotated_tickets,84);
-  assert.equal(report.assignment.blocked,12);
-  assert.equal(report.gaps.untaught_concepts.length,7);
+  assert.deepEqual(Object.keys(report.assignment.blocked_tickets).map(Number), [21, 59, 224, 605, 614, 1262]);
+  assert.equal(report.gaps.untaught_concepts.length,6);
   assert.equal(d.episodes.reduce((n,e)=>n+e.integratedTickets.length,0),26);
   for(const entry of d.episodes) {
     const html=beforeTickets(entry.id);
@@ -51,7 +51,7 @@ test("all eight lessons include their curated cases while honest gaps stay expli
     }
   }
   const narrative=read("docs/block-0-1-completeness-safety-audit.md");
-  for(const phrase of ["12 заблокированных","7 ещё не преподаваемых","№794","№1262","26 репрезентативных"])
+  for(const phrase of ["6 заблокированных","6 ещё не преподаваемых","№794","№1262","26 репрезентативных"])
     assert.ok(narrative.includes(phrase),`must not conceal unresolved gap ${phrase}`);
 });
 
@@ -140,4 +140,22 @@ test("railway approach signs do not measure the vehicle's distance", () => {
   const visible = text(html);
   for (const pattern of [/три полосы.*две.*одна полоса/, /150–300 метров.*50–100 метров/, /к месту установки, а не к положению автомобиля/, /до переезда осталось 80 м/])
     assert.match(visible, pattern);
+});
+
+test("railway follow-up ships six image-based explanations without changing the bank key", () => {
+  const bank = JSON.parse(read("data/tickets/tickets_ru.json")).questions;
+  const published = JSON.parse(read("site/data/tickets.json")).tickets;
+  for (const id of [256, 274, 425, 434, 436, 618]) {
+    const original = bank.find(row => row.id === id);
+    const ticket = published.find(row => row.id === id);
+    const breakdown = JSON.parse(read("content/breakdowns/" + id + ".json"));
+    assert.equal(ticket.c, original.correct - 1, String(id));
+    assert.equal(ticket.lesson, "ep04", String(id));
+    assert.ok(existsSync("site/" + ticket.img), String(id));
+    assert.ok(ticket.br, String(id));
+    const wrong = ticket.a.ru.flatMap((_, i) => i === ticket.c ? [] : [String(i)]);
+    assert.deepEqual(Object.keys(breakdown.why_not), wrong, String(id));
+    if ([274, 434, 436].includes(id))
+      assert.match(JSON.stringify(ticket.br), /рисунк|схем/i);
+  }
 });
