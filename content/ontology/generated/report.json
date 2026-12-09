@@ -8,30 +8,30 @@
    "article": 69,
    "law": 1003
   },
-  "concepts": 82,
+  "concepts": 83,
   "introduced": {
    "ep01": 6,
    "ep02": 12,
    "ep03": 10,
-   "ep04": 16,
+   "ep04": 18,
    "ep05": 9,
    "ep06": 16,
    "ep07": 3,
    "ep08": 2
   },
   "assumed": 1,
-  "untaught": 7,
-  "misconceptions": 65,
+  "untaught": 6,
+  "misconceptions": 69,
   "annotated_tickets": 84,
-  "distractors": 143,
-  "distractors_mapped": 134
+  "distractors": 152,
+  "distractors_mapped": 146
  },
  "assignment": {
   "derived": {
    "ep01": 0,
    "ep02": 9,
    "ep03": 13,
-   "ep04": 27,
+   "ep04": 33,
    "ep05": 3,
    "ep06": 14,
    "ep07": 4,
@@ -47,7 +47,7 @@
    "ep07": 4,
    "ep08": 2
   },
-  "blocked": 12,
+  "blocked": 6,
   "blocked_tickets": {
    "21": {
     "lesson": "ep04",
@@ -70,64 +70,19 @@
     ],
     "note": "вне урока 4: ответ требует знака 4.6 «Ограничение минимальной скорости» (прил. 1, п. 4.6); урок цитирует только ст. 33, п. 6 (60 км/ч). Вариант 4 (не менее 20, не более 40) читает 40 на знаке как максимум."
    },
-   "256": {
-    "lesson": "ep04",
-    "missing": [
-     "railway-approach-signs"
-    ],
-    "note": "исключён из ep04 вручную; в данных билета «1.41», «1.46» вместо 1.4.1, 1.4.6"
-   },
-   "274": {
-    "lesson": "ep04",
-    "missing": [
-     "warning-sign-repeat"
-    ],
-    "note": "вне урока 4: обгон у повторного знака 1.1. Пояснение банка опирается на примечание «б» к разделу 1 прил. 1 (знак повторяется вне населённого пункта, второй — не менее чем за 50 м до опасного участка); урок его не разбирает, а по одному примечанию «а» (первый знак за 150–300 м) ответ не получить."
-   },
-   "425": {
-    "lesson": "ep04",
-    "missing": [
-     "railway-approach-signs",
-     "warning-sign-repeat"
-    ],
-    "note": "вне урока 4: решается по табличкам 1.4.x и повторным знакам (прил. 1, примечания «б», «е» к разделу 1: 1.4.3/1.4.6 ставят вместе с повторяющим знаком 1.1 или 1.2); урок лишь упоминает, что 1.4.1–1.4.6 ставят вне населённого пункта. Вариант 2 («ни одному») — обгон у переезда считают разрешённым."
-   },
-   "434": {
-    "lesson": "ep04",
-    "missing": [
-     "railway-approach-signs"
-    ],
-    "note": "вне урока 4: нужно узнать основной знак по табличке 1.4.1 (примечание «е»: её ставят с основным знаком 1.1 или 1.2; на рисунке — три полосы) и связать его с 150–300 м (примечание «а»); таблички 1.4.x урок не разбирает. Вариант «запрещается» — путают расстояние у основного знака (150–300 м больше 100 м из ст. 34, п. 9 «б»)."
-   },
-   "436": {
-    "lesson": "ep04",
-    "missing": [
-     "railway-approach-signs",
-     "warning-sign-repeat"
-    ],
-    "note": "вне урока 4: как № 274 — обгон у повторного знака с табличкой 1.4.3 (примечание «е»: её ставят с повторяющим знаком; на рисунке — одна полоса); повторные знаки и таблички 1.4.x (прил. 1, примечания «б», «е» к разделу 1) урок не разбирает."
-   },
    "605": {
     "lesson": "ep04",
     "missing": [
-     "warning-sign-repeat"
+     "general-warning-sign-repeat"
     ],
-    "note": "исключён из ep04 вручную"
+    "note": "Оставлен для темы о повторении предупреждающих знаков в целом. Выпуск 4 объясняет только предупреждения у переезда."
    },
    "614": {
     "lesson": "ep04",
     "missing": [
-     "warning-sign-repeat"
+     "general-warning-sign-repeat"
     ],
-    "note": "исключён из ep04 вручную"
-   },
-   "618": {
-    "lesson": "ep04",
-    "missing": [
-     "railway-approach-signs",
-     "warning-sign-repeat"
-    ],
-    "note": "исключён из ep04 вручную"
+    "note": "Оставлен для темы о повторении предупреждающих знаков в целом. Выпуск 4 объясняет только предупреждения у переезда."
    },
    "1262": {
     "lesson": "ep03",
@@ -174,8 +129,18 @@
     "strict": null
    },
    {
+    "ticket": 256,
+    "derived": "ep04",
+    "strict": null
+   },
+   {
     "ticket": 265,
     "derived": "ep02",
+    "strict": null
+   },
+   {
+    "ticket": 274,
+    "derived": "ep04",
     "strict": null
    },
    {
@@ -189,7 +154,22 @@
     "strict": null
    },
    {
+    "ticket": 425,
+    "derived": "ep04",
+    "strict": null
+   },
+   {
+    "ticket": 434,
+    "derived": "ep04",
+    "strict": null
+   },
+   {
     "ticket": 435,
+    "derived": "ep04",
+    "strict": null
+   },
+   {
+    "ticket": 436,
     "derived": "ep04",
     "strict": null
    },
@@ -200,6 +180,11 @@
    },
    {
     "ticket": 611,
+    "derived": "ep04",
+    "strict": null
+   },
+   {
+    "ticket": 618,
     "derived": "ep04",
     "strict": null
    },
@@ -261,6 +246,14 @@
     ]
    },
    {
+    "id": "general-warning-sign-repeat",
+    "label": "Какие предупреждающие знаки повторяют, помимо знаков переезда",
+    "blocks": [
+     605,
+     614
+    ]
+   },
+   {
     "id": "living-zone",
     "label": "Жилая зона: определение, знаки 5.21/5.22, особые правила",
     "blocks": []
@@ -270,17 +263,6 @@
     "label": "Знак 4.6 «Ограничение минимальной скорости»",
     "blocks": [
      224
-    ]
-   },
-   {
-    "id": "railway-approach-signs",
-    "label": "Знаки 1.4.1–1.4.6 «Приближение к железнодорожному переезду» и их стороны",
-    "blocks": [
-     256,
-     425,
-     434,
-     436,
-     618
     ]
    },
    {
@@ -296,18 +278,6 @@
     "blocks": [
      59
     ]
-   },
-   {
-    "id": "warning-sign-repeat",
-    "label": "Повторные предупреждающие знаки (не ближе 50 м до опасного участка)",
-    "blocks": [
-     274,
-     425,
-     436,
-     605,
-     614,
-     618
-    ]
    }
   ],
   "concept_notes": [
@@ -321,9 +291,6 @@
    }
   ],
   "unmapped_distractors": [
-   "314:3",
-   "425:0",
-   "425:3",
    "521:0",
    "878:0",
    "878:1",
@@ -419,6 +386,7 @@
   "mc-barrier": 7,
   "mc-boarding-carriageway": 2,
   "mc-boarding-not-passenger": 4,
+  "mc-bus-lane-stop": 2,
   "mc-carriageways-by-lanes": 9,
   "mc-class-thresholds": 8,
   "mc-controller-is-user": 2,
@@ -449,15 +417,18 @@
   "mc-pedestrian-on-foot-only": 4,
   "mc-pedestrian-side": 2,
   "mc-priority-must-brake": 1,
+  "mc-railway-arrow-overtake": 2,
   "mc-railway-bypass": 3,
   "mc-railway-overtake": 3,
-  "mc-railway-signs": 6,
+  "mc-railway-panel": 3,
+  "mc-railway-signs": 9,
   "mc-railway-speed": 1,
   "mc-railway-stop-order": 9,
   "mc-right-rule": 9,
   "mc-right-rule-over-main": 1,
   "mc-road-elements": 6,
   "mc-scooter-is-mechanical": 1,
+  "mc-settlement-exit-appearance": 2,
   "mc-settlement-speed": 4,
   "mc-shoulder-driving": 6,
   "mc-sign-distance": 11,

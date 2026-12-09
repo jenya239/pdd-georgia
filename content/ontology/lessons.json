@@ -72,6 +72,8 @@
    "no-stop-at-crossing",
    "railway-crossing",
    "railway-warning-signs",
+   "railway-approach-signs",
+   "warning-sign-repeat",
    "warning-sign-distance",
    "railway-crossing-rules",
    "railway-no-oncoming-bypass",
@@ -95,6 +97,9 @@
   ],
   "states": [
    "A1:1.прим.а",
+   "A1:1.прим.б",
+   "A1:1.прим.е",
+   "A1:1.4",
    "A1:5.прим3"
   ]
  },

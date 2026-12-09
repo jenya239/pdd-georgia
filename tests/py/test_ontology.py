@@ -83,9 +83,9 @@ def test_derived_assignment_respects_concepts(world):
     assert derived["blocked"][224]["missing"] == ["min-speed-sign"]
     assert derived["blocked"][1262]["missing"] == ["sign-zone-of-action"]
     # ep04 states note «а» to section 1 of annex 1 (150–300 / 50–100 m), so these stay in ep04
-    assert all(derived["assigned"].get(t) == "ep04" for t in (611, 670, 671))
+    assert all(derived["assigned"].get(t) == "ep04" for t in (611, 670, 671, 794, 256, 274, 425, 434, 436, 618))
     # tickets once removed by hand are blocked by an untaught concept, not by a list
-    for tid in (21, 59, 256, 605, 614, 618, 794):
+    for tid in (21, 59, 224, 605, 614, 1262):
         assert tid in derived["blocked"], tid
     assert set(order) == {"ep01", "ep02", "ep03", "ep04", "ep05", "ep06", "ep07", "ep08"}
     assert all(derived["assigned"].get(t) == "ep07" for t in (886, 894, 357, 356))
@@ -94,9 +94,8 @@ def test_derived_assignment_respects_concepts(world):
 
 # --- verdicts for tickets the old heuristic put into lessons ----------------------
 
-DROPPED = {224: ["min-speed-sign"], 274: ["warning-sign-repeat"], 425: ["railway-approach-signs", "warning-sign-repeat"],
-           434: ["railway-approach-signs"], 436: ["railway-approach-signs", "warning-sign-repeat"],
-           1262: ["sign-zone-of-action"], 794: ["settlement-sign-look"]}
+DROPPED = {224: ["min-speed-sign"], 605: ["general-warning-sign-repeat"],
+           614: ["general-warning-sign-repeat"], 1262: ["sign-zone-of-action"]}
 
 
 def test_dropped_tickets_are_blocked_with_a_recorded_reason(world):
@@ -108,8 +107,8 @@ def test_dropped_tickets_are_blocked_with_a_recorded_reason(world):
 
 def test_794_needs_the_look_of_settlement_signs(world):
     c = world.concepts["settlement-sign-look"]
-    assert c["norms"] == [] and "settlement-sign-look" in world.untaught
-    assert "рисун" in c["gap"] and "5.26" in world.annotation(794)["note"]
+    assert c["norms"] == [] and world.introduced_in["settlement-sign-look"] == "ep04"
+    assert "5.26" in world.annotation(794)["note"]
 
 
 def test_515_living_zone_speed_is_taught_in_ep04(world):
@@ -143,7 +142,7 @@ def test_shoulder_is_a_concept_without_a_definition(world):
 def test_report_has_no_live_assignment(world):
     rep = world.report()
     assert set(rep["assignment"]) == {"derived", "strict", "blocked", "blocked_tickets", "diff_derived_vs_strict"}
-    assert rep["assignment"]["blocked_tickets"]["794"]["missing"] == ["settlement-sign-look"]
+    assert set(map(int, rep["assignment"]["blocked_tickets"])) == {21, 59, 224, 605, 614, 1262}
 
 
 def test_report_is_fresh(world):

@@ -40,8 +40,8 @@ test("assignment is the earliest lesson that teaches the primary norm and alread
   const { assigned, blocked } = world.deriveAssignment();
   assert.deepEqual(blocked["224"].missing, ["min-speed-sign"]);
   assert.deepEqual(blocked["1262"].missing, ["sign-zone-of-action"]);
-  for (const id of [611, 670, 671, 515]) assert.equal(assigned[id], "ep04");
-  for (const id of [21, 59, 256, 605, 614, 618, 794]) assert.ok(blocked[id], String(id));
+  for (const id of [611, 670, 671, 515, 794, 256, 274, 425, 434, 436, 618]) assert.equal(assigned[id], "ep04");
+  for (const id of [21, 59, 224, 605, 614, 1262]) assert.ok(blocked[id], String(id));
   assert.deepEqual(world.lessonOrder, ["ep01", "ep02", "ep03", "ep04", "ep05", "ep06", "ep07", "ep08"]);
   for (const id of [879, 889]) assert.equal(assigned[id], "ep08");
   for (const id of [886, 894, 357, 356]) assert.equal(assigned[id], "ep07");
