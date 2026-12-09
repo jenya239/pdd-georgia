@@ -131,3 +131,13 @@ test("the published image cases join the actual deciding rule to the picture", (
   }
   assert.match(beforeTickets("ep04"), /img\/eac6b507c3bb612b42221c183267cc9a\.jpg/);
 });
+
+test("railway approach signs do not measure the vehicle's distance", () => {
+  const html = beforeTickets("ep04");
+  const diagram = html.match(/<svg viewBox="0 0 640 330"[^>]*aria-label="Железнодорожный переезд:[\s\S]*?<\/svg>/)?.[0];
+  assert.ok(diagram, "railway stopping and restriction diagram");
+  assert.doesNotMatch(diagram, /150–300|sign_1_1/);
+  const visible = text(html);
+  for (const pattern of [/три полосы.*две.*одна полоса/, /150–300 метров.*50–100 метров/, /к месту установки, а не к положению автомобиля/, /до переезда осталось 80 м/])
+    assert.match(visible, pattern);
+});
